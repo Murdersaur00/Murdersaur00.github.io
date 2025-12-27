@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Sterling | Professional Services</title>
+    <meta name="description" content="Premium consulting and creative services. Book now via my business card.">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8; /* Sky Blue */
+            --primary-hover: #0ea5e9;
+            --secondary: #6366f1; /* Indigo */
+            --accent: #f43f5e; /* Rose */
+            --radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 600px; /* Optimized for mobile reading, but centered on desktop */
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- HEADER & HERO --- */
+        header {
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin-bottom: 1rem;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--bg-body);
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* --- SERVICES / CARDS --- */
+        .services-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: 1fr;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid #334155;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            background-color: var(--bg-card-hover);
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0.5rem 0;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features-list {
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        .features-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .features-list li svg {
+            color: var(--primary);
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonial {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .author {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* --- CONTACT FORM --- */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        .form-footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--secondary);
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* --- DESKTOP TWEAKS --- */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 800px;
+            }
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV / HEADER -->
+    <header>
+        <div class="container">
+            <img src="https://picsum.photos/seed/alexsterling/200/200.jpg" alt="Alex Sterling Profile" class="avatar">
+            <h1>Alex Sterling</h1>
+            <p>Digital Consultant & Creative Strategist</p>
+            
+            <div class="hero-actions">
+                <a href="#services" class="btn btn-primary">View Services</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+                <h2>Who I Am</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    I help businesses streamline their operations and elevate their brand presence. With over 10 years of experience in digital strategy, I deliver results that matter. Let's build something great together.
+                </p>
+            </div>
+        </section>
+
+        <!-- SERVICES / PRICING -->
+        <section id="services">
+            <div class="container">
+                <h2>My Services</h2>
+                <div class="services-grid">
+                    
+                    <!-- Service 1 -->
+                    <article class="service-card">
+                        <div>
+                            <h3>Quick Consultation</h3>
+                            <div class="price">$150<span>/hr</span></div>
+                            <p>Perfect for solving specific problems or brainstorming.</p>
+                            <ul class="features-list">
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Video Call (Zoom/Meet)</li>
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Action Plan PDF</li>
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> 1 Week Email Support</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; border-color: var(--primary);" onclick="selectService('Quick Consultation')">Book Now</button>
+                    </article>
+
+                    <!-- Service 2 -->
+                    <article class="service-card" style="border-color: var(--primary); box-shadow: 0 0 10px rgba(56, 189, 248, 0.1);">
+                        <div>
+                            <h3>Brand Strategy</h3>
+                            <div class="price">$800<span>/project</span></div>
+                            <p>A complete overhaul of your visual and verbal identity.</p>
+                            <ul class="features-list">
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Logo & Color Palette</li>
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Typography Guide</li>
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Brand Voice Doc</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Brand Strategy')">Buy Now</button>
+                    </article>
+
+                    <!-- Service 3 -->
+                    <article class="service-card">
+                        <div>
+                            <h3>Full Development</h3>
+                            <div class="price">Quote<span></span></div>
+                            <p>Custom websites or web applications built to scale.</p>
+                            <ul class="features-list">
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Responsive Design</li>
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> SEO Optimized</li>
+                                <li><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> 3 Months Support</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; border-color: var(--primary);" onclick="selectService('Full Development')">Request Quote</button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonials">
+            <div class="container">
+                <h2>Client Love</h2>
+                <div class="testimonial">
+                    <p class="quote">"Alex completely transformed our online presence. The investment was worth every penny."</p>
+                    <p class="author">— Sarah J., CEO of TechFlow</p>
+                </div>
+                <div class="testimonial">
+                    <p class="quote">"Professional, fast, and incredibly talented. The consultation saved us months of work."</p>
+                    <p class="author">— Mark D., Founder</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT FORM -->
+        <section id="contact">
+            <div class="container">
+                <h2>Let's Work Together</h2>
+                <p style="text-align: center;">Fill out the form below to secure your slot or ask a question.</p>
+                
+                <form id="bookingForm" onsubmit="handleForm(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service-select">Interested Service</label>
+                        <select id="service-select">
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Quick Consultation">Quick Consultation</option>
+                            <option value="Brand Strategy">Brand Strategy</option>
+                            <option value="Full Development">Full Development</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="4" placeholder="Tell me about your project..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request</button>
+                    <div class="form-footer">I usually respond within 24 hours.</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <!-- Simple Text representations of social icons to avoid external dependencies, 
+                     normally you would use SVG or FontAwesome here -->
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="#" aria-label="Twitter / X">x</a>
+                <a href="#" aria-label="Instagram">ig</a>
+            </div>
+            <p>&copy; 2023 Alex Sterling Services. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION ELEMENT -->
+    <div id="toast">Thanks! I'll be in touch shortly.</div>
+
+    <script>
+        // Smooth scrolling logic handled by CSS (scroll-behavior: smooth)
+        
+        // Function to pre-fill the service dropdown when clicking "Buy Now" buttons
+        function selectService(serviceName) {
+            const select = document.getElementById('service-select');
+            const contactSection = document.getElementById('contact');
+            
+            select.value = serviceName;
+            
+            // Scroll to contact section
+            contactSection.scrollIntoView();
+        }
+
+        // Function to handle form submission (Demo only)
+        function handleForm(e) {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            // Simulate sending state
+            btn.innerText = "Sending...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                // Show Toast
+                const toast = document.getElementById("toast");
+                toast.className = "show";
+                
+                // Reset Form
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.style.opacity = "1";
+
+                // Hide Toast after 3 seconds
+                setTimeout(() => { 
+                    toast.className = toast.className.replace("show", ""); 
+                }, 3000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
